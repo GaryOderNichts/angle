@@ -172,7 +172,11 @@ angle::Result BufferGX2::getIndexRange(const gl::Context *context,
         return angle::Result::Stop;
     }
 
-    *outRange = gl::ComputeIndexRange(type, mBuffer.getDataPtr(), count, primitiveRestartEnabled);
+    ASSERT(mBuffer.getDataSize() >= offset);
+
+    // The indices start at `offset` into the buffer, not at its beginning
+    *outRange = gl::ComputeIndexRange(type, mBuffer.getDataPtr() + offset, count,
+                                      primitiveRestartEnabled);
     return angle::Result::Continue;
 }
 
